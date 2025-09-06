@@ -1,0 +1,17 @@
+import streamlit as st
+import requests
+
+# Your n8n Webhook URL
+WEBHOOK_URL = "https://doladutta.app.n8n.cloud/webhook/50v5YrWols88gibV"
+
+st.title("Streamlit ↔ n8n Integration")
+
+user_input = st.text_input("Enter some text")
+email = st.text_input("Enter your email")
+
+if st.button("Send to n8n"):
+    payload = {"user_input": user_input, "email": email}
+    response = requests.post(WEBHOOK_URL, json=payload)
+    st.write("n8n Response:", response.text)
+streamlit
+requests
